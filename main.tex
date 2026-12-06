@@ -1,0 +1,71 @@
+% !TeX program = xelatex
+% E2 智能小车项目 · 阶段性汇报（团队分工 / 选题调研 / 下周计划）
+% 云端编译：由 .github/workflows/build.yml 自动完成，无需本机安装 TeX
+\documentclass[UTF8, a4paper, 12pt, fontset=fandol]{ctexrep}
+
+% ===== 版式 =====
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{minted}
+\usepackage{hyperref}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setcounter{secnumdepth}{3}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!70!black,
+  pdftitle={E2 智能小车项目阶段性汇报},
+  pdfauthor={}
+}
+
+\setminted{
+  fontsize=\small,
+  breaklines=true,
+  linenos=true,
+  numbersep=8pt,
+  frame=lines,
+  framesep=2mm,
+  tabsize=4,
+  autogobble=true
+}
+\renewcommand{\theFancyVerbLine}{\scriptsize\arabic{FancyVerbLine}}
+
+% ===== 封面信息（改成你们组的）=====
+\title{E2 智能小车项目 · 阶段性汇报}
+\author{第 X 组 \quad 成员：XXX、XXX、XXX}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本报告为项目启动阶段的进展汇报，内容包括团队分工、选题调研情况与下周工作计划。
+
+\par\vspace{0.6em}
+\noindent\textbf{关键词：}智能小车；团队分工；选题调研；项目计划
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01-team}
+\input{sections/02-research}
+\input{sections/03-nextweek}
+
+\end{document}

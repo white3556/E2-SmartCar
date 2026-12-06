@@ -1,0 +1,47 @@
+# ---- LaTeX 中间产物 ----
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.fmt
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# ---- minted / Pygments 缓存 ----
+_minted-*/
+*.pyg
+*.pygstyle
+*.pygtxt
+
+# ---- 编译产物：PDF 由 GitHub Actions 生成，不入库 ----
+*.pdf
+!figures/*.pdf
+!figures/*.png
+!figures/*.jpg
+
+# ---- 编辑器与系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ---- WorkBuddy 项目数据（本地用，不推到 GitHub）----
+.workbuddy/
+
+# ---- 本地一键推送脚本（不入库）----
+push-to-github.bat
