@@ -52,9 +52,6 @@
 
 ### 3. 设计报告编译
 
-本仓库已配置 GitHub Actions（`.github/workflows/build.yml`），推送后自动使用 XeLaTeX 编译并上传 PDF；本地也可执行：
-
-```bash
 cd docs/design_report
 xelatex 第三届E2杯_作品设计报告.tex
 xelatex 第三届E2杯_作品设计报告.tex
