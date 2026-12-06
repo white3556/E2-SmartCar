@@ -1,0 +1,46 @@
+name: 编译 LaTeX 报告
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v6
+
+      - name: 编译 PDF（XeLaTeX + minted）
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          # Debian 镜像 + 完整 TeX Live；ctex、Fandol 中文字体、minted 均已内置
+          os: debian
+          # 中文报告必须走 XeLaTeX
+          latexmk_use_xelatex: true
+          # minted 需要调用外部 pygmentize
+          latexmk_shell_escape: true
+          # Debian 下由 apt-get 安装，提供 pygmentize 命令
+          extra_system_packages: "python3-pygments"
+
+      - name: 上传 PDF 构建产物
+        uses: actions/upload-artifact@v6
+        with:
+          name: report-pdf
+          path: main.pdf
+          if-no-files-found: error
+
+      - name: 打 tag 时附到 Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: main.pdf
+          generate_release_notes: true

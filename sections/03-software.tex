@@ -1,0 +1,47 @@
+\chapter{软件设计与关键代码}
+\label{chap:sw}
+
+\section{主循环}
+程序采用固定周期的前后台结构，定时器中断置位采样标志，
+主循环按以下顺序执行：
+
+\begin{enumerate}[label=\arabic*.]
+  \item 读取五路红外 ADC 值，按黑白阈值二值化；
+  \item 对触发的传感器位置做加权平均，得到横向偏差 $e(t)$；
+  \item 以偏差 0 为设定值调用 PID 控制器，得到差速修正量；
+  \item 叠加基础占空比并限幅，输出左右轮 PWM；
+  \item 通过串口上报偏差与控制量，供上位机整定参数。
+\end{enumerate}
+
+\section{PID 控制算法}
+连续形式的位置式 PID 为
+\begin{equation}
+u(t) = K_p e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt},
+\label{eq:pid}
+\end{equation}
+其中 $e(t) = r(t) - y(t)$。离散化后以采样周期 $T$ 递推，见式~\eqref{eq:disc}：
+\begin{equation}
+u_k = K_p e_k + K_i T \sum_{i=0}^{k} e_i + K_d \frac{e_k - e_{k-1}}{T}.
+\label{eq:disc}
+\end{equation}
+
+实现时对积分项和输出量分别限幅，防止长时间偏离赛道造成积分饱和。
+核心递推代码片段如下：
+
+\begin{minted}{c}
+float e = setpoint - measured;
+pid->integral = clampf(pid->integral + e * pid->dt, -50.0f, 50.0f);
+float derivative = (e - pid->prev_error) / pid->dt;
+pid->prev_error = e;
+return clampf(pid->kp * e + pid->ki * pid->integral
+              + pid->kd * derivative, pid->out_min, pid->out_max);
+\end{minted}
+
+\section{代码组织与同源维护}
+控制器完整实现存放于 \texttt{src/pid.c}，下面由 \verb|\inputminted| 直接引入。
+这样源码与报告始终来自同一份文件：修改代码后重新编译 PDF，
+文档中的代码清单会自动同步，避免手工复制导致版本不一致。
+
+\inputminted{c}{src/pid.c}
+
+主程序 \texttt{src/main.c} 与头文件 \texttt{src/pid.h} 的完整清单见附录~\ref{app:code}。

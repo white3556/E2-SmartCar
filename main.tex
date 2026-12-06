@@ -1,0 +1,98 @@
+% !TeX program = xelatex
+% 智能小车设计报告 —— 主文件
+% 本地编译：latexmk -xelatex -shell-escape main.tex
+% 云端编译：由 .github/workflows/build.yml 自动完成，无需本机安装 TeX
+\documentclass[UTF8, a4paper, 12pt, fontset=fandol]{ctexrep}
+
+% ===== 版式 =====
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{minted}   % 代码高亮：需要 xelatex -shell-escape + Pygments
+\usepackage{hyperref}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setcounter{secnumdepth}{3}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black,
+  pdftitle={智能小车系统设计与实现},
+  pdfauthor={}
+}
+
+% ===== 代码排版 =====
+\setminted{
+  fontsize=\small,
+  baselinestretch=1.15,
+  breaklines=true,
+  linenos=true,
+  numbersep=8pt,
+  frame=lines,
+  framesep=2mm,
+  tabsize=4,
+  autogobble=true
+}
+\renewcommand{\theFancyVerbLine}{\scriptsize\arabic{FancyVerbLine}}
+
+% ===== 封面信息（改成你自己的）=====
+\title{智能小车系统设计与实现}
+\author{作者姓名 \quad 指导教师：XXX}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本报告以循迹智能小车为对象，介绍系统的总体方案、硬件选型、控制算法与软件实现，
+并给出实测结果与误差分析。小车以单片机为主控，通过多路红外传感器采集赛道信息，
+采用增量式 PID 算法对左右轮进行差速控制，实现自主循迹。
+
+\par\vspace{0.6em}
+\noindent\textbf{关键词：}智能小车；循迹；PID 控制；嵌入式系统；差速驱动
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01-overview}
+\input{sections/02-hardware}
+\input{sections/03-software}
+\input{sections/04-results}
+
+% ===== 参考文献（手写条目，不需要 bibtex，CI 一次编译即可）=====
+\begin{thebibliography}{9}
+\bibitem{pid} K. J. Astrom, T. Hagglund, \emph{PID Controllers: Theory, Design and Tuning}, 2nd ed., Instrument Society of America, 1995.
+\bibitem{stm32} STMicroelectronics, \emph{STM32F103x8 Datasheet}, Rev. 17, 2023.
+\bibitem{ctex} ctex 宏集开发组, 《ctex 宏集手册》, 2022.
+\bibitem{minted} K. Rudolph, \emph{The minted Package: Highlighted Source Code in LaTeX}, 2021.
+\end{thebibliography}
+
+\appendix
+\chapter{完整源码清单}
+\label{app:code}
+本章代码通过 \verb|\inputminted| 直接引用仓库 \texttt{src/} 目录下的源文件，
+因此源码更新后重新编译即可得到同步的 PDF，无需手工复制粘贴。
+
+\section{主程序 main.c}
+\inputminted{c}{src/main.c}
+
+\section{PID 控制器头文件 pid.h}
+\inputminted{c}{src/pid.h}
+
+\end{document}

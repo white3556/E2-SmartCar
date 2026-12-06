@@ -1,0 +1,43 @@
+\chapter{硬件设计}
+\label{chap:hw}
+
+\section{硬件选型}
+各模块的型号与分工见表~\ref{tab:hw}。选型主要考虑供电电压一致性、
+IO 资源占用以及调试接口的可获得性。
+
+\begin{table}[htbp]
+\centering
+\caption{主要硬件选型}
+\label{tab:hw}
+\begin{tabular}{@{}llll@{}}
+\toprule
+模块 & 型号 / 规格 & 数量 & 功能说明 \\
+\midrule
+主控 & STM32F103C8T6 & 1 & 采样、PID 运算、PWM 输出 \\
+循迹传感器 & 红外反射式 $\times 5$ & 1 组 & 检测黑白赛道边界 \\
+电机驱动 & TB6612FNG & 1 & 双路 H 桥，支持 PWM 调速 \\
+直流电机 & 减速比 1:48 & 2 & 左右轮独立驱动 \\
+电源 & 7.4 V 锂电池 + 稳压 & 1 & 分别为逻辑与电机供电 \\
+调试接口 & USB-TTL / SWD & 1 & 上位机遥测与在线调试 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{传感器布置}
+% TODO: 画出你的传感器排布，或把照片放进 figures/ 后用 \includegraphics 引入
+五路传感器横向等间距布置于车头底部，间距约 12 mm。中路传感器用于判断直行状态，
+外侧两路负责提前感知弯道。传感器安装高度需通过实测标定，
+使黑线与白底的输出电压差最大。
+
+若需要插入实物照片，把图片放到 \texttt{figures/} 后使用：
+\begin{verbatim}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/car.jpg}
+  \caption{小车实物}
+\end{figure}
+\end{verbatim}
+
+\section{电源与驱动}
+电机驱动与逻辑电路分开供电，避免电机启停造成的电压跌落影响 ADC 采样。
+PWM 频率取 10 kHz，兼顾调速线性度与可听噪声。
