@@ -52,6 +52,9 @@
 
 ### 3. 设计报告编译
 
+```text
+
+.
 cd docs/design_report
 xelatex 第三届E2杯_作品设计报告.tex
 xelatex 第三届E2杯_作品设计报告.tex
